@@ -18,38 +18,6 @@ const team = [
     specialty: "specijalista ginekologije i akušerstva",
   },
   {
-    name: "Dr Tamara Stojanović",
-    specialty: "specijalista anesteziologije i ljekar estetske medicine",
-  },
-  {
-    name: "Prof. dr Nermina Hadžigrahić",
-    specialty: "specijalista dermatovenerologije",
-  },
-  {
-    name: "Dr Aleksandra Vukov",
-    specialty: "pedijatar, subspecijalista pulmologije, alergologije i imunologije",
-  },
-  {
-    name: "Dr Ivka Džuveleković",
-    specialty: "specijalista pedijatrije",
-  },
-  {
-    name: "Dr Sanda Mijatović",
-    specialty: "internista, subspecijalista onkologije",
-  },
-  {
-    name: "Dr Biljana Radulović",
-    specialty: "internista, subspecijalista angiologije",
-  },
-  {
-    name: "Dr Bojana Simić",
-    specialty: "internista, subspecijalista hematologije",
-  },
-  {
-    name: "Dr Aleksandar Plašić",
-    specialty: "specijalista psihijatrije",
-  },
-  {
     name: "Zdravka Stjepanović",
     specialty: "medicinski tehničar",
   },
@@ -63,7 +31,7 @@ const team = [
       <p class="text-base md:text-lg mb-10 text-gray-700 leading-relaxed lg:w-5/6">
         Naš tim čine vrhunski stručnjaci sa bogatim iskustvom i iskrenom posvećenošću svakom pacijentu. Pored profesionalnosti i znanja, odlikuje ih toplina, pažnja i briga za Vaše zdravlje, kako bi svaki susret u Poliklinici Eleos bio siguran, prijatan i ispunjen povjerenjem.
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[760px]">
         <div
           v-for="member in team"
           :key="member.name"

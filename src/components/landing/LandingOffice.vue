@@ -11,7 +11,7 @@
 
       <div class="flex flex-col justify-center ml-auto p-6 lg:p-10 text-center md:text-left order-3 md:order-4">
         <div class="h-1 w-12 rounded-full bg-accent mb-6 mx-auto md:ml-0"></div>
-        <p>U okviru naše poliklinike dostupne su različite specijalnosti - ginekologija i trudnoća, estetska medicina i dermatologija, interna medicina, pedijatrija i psihijatrija. Time omogućavamo sveobuhvatnu zdravstvenu zaštitu na jednom mjestu, uz međusobno usklađene tretmane i savjete.</p>
+        <p>Naša poliklinika posvećena je ginekologiji i akušerstvu - od redovnih preventivnih pregleda, ultrazvuka, PAPA testa i kolposkopije, do vođenja trudnoće i manjih ginekoloških intervencija. Na jednom mjestu dobijate kompletnu dijagnostiku, terapiju i savjet, uz kontinuitet njege kroz sve životne faze.</p>
       </div>
       <div class="flex order-4 md:order-3 md:col-span-2">
         <img src="/images/lobby4.jpg" alt="Office image 2" class="w-full object-cover object-top rounded-2xl md:rounded-3xl h-[500px] md:h-[720px]">

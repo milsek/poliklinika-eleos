@@ -37,45 +37,6 @@ const services = [
     ]
   },
   {
-    categoryName: "Estetska medicina",
-    examinations: [
-      { name: "Botox 3 regije", price: 390 },
-      { name: "Botox 2 regije", price: 310 },
-      { name: "Botox pazuha", price: 490 },
-      { name: "Hijaluronski filer 1 ml", price: 390 },
-      { name: "Hijaluronski filer 0.5 ml", price: 220 },
-      { name: "Skinbooster Kiara", price: 330 },
-      { name: "BioRePeel", price: 140 },
-      { name: "Biorevitalizacija usana", price: 120 },
-      { name: "Lipoliza stomaka", price: 290 },
-      { name: "Lipoliza podbratka", price: 140 },
-      { name: "Botox vrata", price: 370 },
-      { name: "Full face botox", price: 470 },
-      { name: "Sklerozacija kapilara", price: "NA UPIT" },
-    ]
-  },
-  {
-    categoryName: "Pedijatrijske usluge",
-    examinations: [
-      { name: "Pregled subspecijaliste pedijatra", price: 80 },
-      { name: "Prvi pregled pedijatra", price: 60 },
-      { name: "Kontrolni pregled pedijatra", price: 40 },
-      { name: "Ultrazvučni pregled pedijatra", price: 60 },
-      { name: "Pregled pedijatra i ultrazvuk kukova", price: 90 },
-    ]
-  },
-  {
-    categoryName: "Specijalistički pregledi",
-    examinations: [
-      { name: "Pregled psihijatra", price: 100 },
-      { name: "Pregled interniste", price: 80 },
-      { name: "Pregled interniste sa ultrazvukom", price: 100 },
-      { name: "Pregled dermatologa", price: 80 },
-      { name: "Pregled subspecijaliste, dr sci, prof dr", price: 80 },
-      { name: "Ultrazvuk dojke", price: 70 },
-    ]
-  },
-  {
     categoryName: "Terapije i obrade",
     examinations: [
       { name: "Inhalacija", price: 10 },
@@ -86,24 +47,6 @@ const services = [
     ]
   },
 ];
-
-const leftColumnCategories = ["Ginekološke usluge", "Pedijatrijske usluge"];
-const leftColumn = services.filter((c) => leftColumnCategories.includes(c.categoryName));
-const rightColumn = services.filter((c) => !leftColumnCategories.includes(c.categoryName));
-
-const mobileOrder = [
-  "Ginekološke usluge",
-  "Estetska medicina",
-  "Specijalistički pregledi",
-  "Pedijatrijske usluge",
-  "Terapije i obrade",
-];
-// Tailwind only generates classes it can find as literal strings.
-const orderClasses = ["order-1", "order-2", "order-3", "order-4", "order-5", "order-6", "order-7", "order-8"];
-const mobileOrderClass = (category) => {
-  const index = mobileOrder.indexOf(category.categoryName);
-  return index === -1 ? "order-last" : orderClasses[index];
-};
 </script>
 
 <template>
@@ -111,15 +54,36 @@ const mobileOrderClass = (category) => {
     <div class="max-w-[1200px] mx-auto px-6">
       <PageHeader title="Cjenovnik" />
 
-      <div class="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-start">
-        <div v-for="(column, i) in [leftColumn, rightColumn]" :key="i" class="contents lg:flex lg:flex-col lg:gap-8">
-          <div v-for="category in column" :key="category.categoryName" :class="[mobileOrderClass(category), 'lg:order-none']">
-            <PriceBoard :services="[category]" />
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <PriceBoard :services="services.slice(0, 1)" />
+        <div class="space-y-8">
+          <PriceBoard :services="services.slice(1)" />
+
+          <div class="rounded-2xl md:rounded-3xl bg-cream border border-accent/20 p-6 md:p-8">
+            <h2 class="text-lg font-semibold text-gray-900">Zakažite pregled</h2>
+            <p class="mt-2 text-gray-700 leading-relaxed">
+              Za zakazivanje termina pozovite nas na jedan od brojeva ispod. Ukoliko niste sigurni koji pregled Vam je potreban, rado ćemo Vas posavjetovati.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href="tel:+38766012021"
+                class="inline-flex items-center px-5 py-2.5 rounded-full bg-accent text-white text-sm font-semibold tracking-wide hover:bg-accent-dark transition-colors">
+                +387 66 012 021
+              </a>
+              <a href="tel:+38765906938"
+                class="inline-flex items-center px-5 py-2.5 rounded-full border border-gray-300 bg-white text-gray-800 text-sm font-semibold tracking-wide hover:border-accent hover:text-accent-dark transition-colors">
+                +387 65 906 938
+              </a>
+            </div>
+            <div class="mt-6 pt-5 border-t border-accent/20 space-y-1.5 text-sm text-gray-700">
+              <div class="flex justify-between"><span>Ponedjeljak - Petak</span><span class="font-semibold text-gray-900">8:00 - 20:00</span></div>
+              <div class="flex justify-between"><span>Subota</span><span class="font-semibold text-gray-900">9:00 - 15:00</span></div>
+              <div class="flex justify-between"><span>Nedjelja</span><span class="font-semibold text-gray-400">Neradna</span></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <p class="mt-8 text-sm text-gray-500">* Sve cijene u cjenovniku su informativnog karaktera.<br>Podaci ažurirani 8. jula 2026.</p>
+      <p class="mt-8 text-sm text-gray-500">* Sve cijene u cjenovniku su informativnog karaktera.<br>Podaci ažurirani 8. decembra 2026.</p>
     </div>
   </div>
 </template>

@@ -5,14 +5,6 @@ import ContactCard from '../common/misc/ContactCard.vue';
 const email1 = ref(null);
 const email2 = ref(null);
 
-const specialties = [
-  'Ginekologija i trudnoća',
-  'Estetska medicina i dermatologija',
-  'Interna medicina',
-  'Pedijatrija',
-  'Psihijatrija',
-];
-
 const hours = [
   { days: 'Ponedjeljak - Petak', time: '8:00 - 20:00' },
   { days: 'Subota', time: '9:00 - 15:00' },
@@ -70,12 +62,6 @@ onMounted(() => {
         </div>
         <div class="hidden md:flex md:flex-col mt-2">
           <h2 class="text-3xl lg:text-4xl font-bold text-[#b9c1cf]">Sve <span class="text-gray-700">najvažnije</span><br>na jednom <span class="text-accent">mjestu</span></h2>
-          <div class="flex flex-wrap lg:w-5/6 gap-2 mt-5">
-            <span v-for="item in specialties" :key="item"
-              class="text-xs text-gray-700 bg-white border border-gray-200 rounded-full px-3 py-1.5">
-              <span class="text-accent-dark">&#x2713;</span> {{ item }}
-            </span>
-          </div>
         </div>
         <div class="hidden md:flex flex-col mt-4 space-y-3 bg-white border border-gray-200 shadow-sm py-4 px-5 w-80 lg:w-92 rounded-2xl">
           <p class="text-xs font-semibold tracking-[0.15em] uppercase text-accent-dark">Radno vrijeme</p>
@@ -91,12 +77,6 @@ onMounted(() => {
 
       <div class="flex flex-col md:hidden mt-2">
         <h2 class="text-3xl font-bold text-[#b9c1cf] text-center">Sve <span class="text-gray-700">najvažnije</span><br>na jednom <span class="text-accent">mjestu</span></h2>
-        <div class="flex flex-wrap justify-center gap-2 mt-5">
-          <span v-for="item in specialties" :key="item"
-            class="text-xs text-gray-700 bg-white border border-gray-200 rounded-full px-3 py-1.5">
-            <span class="text-accent-dark">&#x2713;</span> {{ item }}
-          </span>
-        </div>
       </div>
       <div class="flex flex-col md:hidden items-center md:items-start space-y-2 text-gray-800 mt-4">
         <ContactCard label="Branislava Nušića 9, Brčko" icon="/icons/location.png" icon-alt="Location Icon" href="/kontakt" />

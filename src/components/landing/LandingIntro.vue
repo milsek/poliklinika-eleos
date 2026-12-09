@@ -9,7 +9,7 @@
         <div class="flex flex-col mt-16 lg:mt-0 justify-center px-4 lg:px-0 text-center md:text-right">
           <p class="text-xs md:text-sm font-semibold tracking-[0.2em] uppercase text-accent-dark">O nama</p>
           <p class="mt-2 text-2xl font-semibold text-gray-900">Zašto izabrati baš nas?</p>
-          <p class="mt-4 lg:w-3/4 lg:ml-auto text-gray-700 leading-relaxed">U moru zdravstvenih ustanova, Poliklinika Eleos se izdvaja po iskrenoj posvećenosti svakom pacijentu. Naši ljekari su vrhunski stručnjaci sa bogatim iskustvom, ali prije svega - ljudi koji slušaju, razumiju i pristupaju sa empatijom.</p>
+          <p class="mt-4 lg:w-3/4 lg:ml-auto text-gray-700 leading-relaxed">U moru zdravstvenih ustanova, Poliklinika Eleos se izdvaja po iskrenoj posvećenosti svakom pacijentu. Naš tim čine stručnjaci sa bogatim iskustvom, ali prije svega - ljudi koji slušaju, razumiju i pristupaju sa empatijom.</p>
           <RouterLink to="/o-nama" class="mt-6 mx-auto md:mr-0 md:ml-auto text-sm font-semibold text-accent-dark hover:text-gray-900 transition-colors">
             Saznajte više &rarr;
           </RouterLink>

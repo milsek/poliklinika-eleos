@@ -5,6 +5,57 @@ import PageHeader from '@/components/common/PageHeader.vue';
 useHead({
   title: 'Pregledi - Poliklinika Eleos',
 });
+
+const serviceGroups = [
+  {
+    title: 'Preventivni pregledi',
+    description: 'Redovan ginekološki pregled jednom godišnje najbolji je način da se eventualne promjene otkriju na vrijeme, dok su najlakše izlječive.',
+    items: [
+      'Ginekološki pregled',
+      'Ultrazvučni pregled',
+      'PAPA test',
+      'Kolposkopija',
+      'Uzimanje briseva',
+    ],
+  },
+  {
+    title: 'Trudnoća',
+    description: 'Pratimo Vas od prvog ultrazvuka do poroda i nakon njega, sa pažnjom i strpljenjem koje ovaj period zaslužuje.',
+    items: [
+      'Vođenje trudnoće i redovni ultrazvučni pregledi',
+      'CTG',
+      'Savjetovanje za trudnice i priprema za porod',
+      'Toaleta epiziotomije i kontrole nakon poroda',
+    ],
+  },
+  {
+    title: 'Dijagnostika i manje intervencije',
+    description: 'Manje ginekološke intervencije obavljamo ambulantno, uz patohistološku analizu uzorka kada je to potrebno.',
+    items: [
+      'Biopsija grlića materice',
+      'Polipektomija',
+      'Ekscizija promjena',
+      'Skidanje kondiloma radiotalasom',
+      'Ekstrakcija spirale',
+    ],
+  },
+  {
+    title: 'Terapije i obrade',
+    description: 'Terapije i obrade koje su dio ginekološkog liječenja ili oporavka nakon intervencije.',
+    items: [
+      'Intramuskularna i intravenska terapija',
+      'Vaginalno ispiranje',
+      'Toalet pesara',
+      'Previjanje i obrada rane',
+    ],
+  },
+];
+
+const preparationTips = [
+  'Pregled je najbolje zakazati van perioda menstruacije, posebno ako se radi PAPA test.',
+  'Dva dana prije pregleda izbjegavajte odnose, vaginalne lijekove i ispiranja.',
+  'Ponesite prethodne nalaze i spisak lijekova koje koristite.',
+];
 </script>
 
 <template>
@@ -15,72 +66,71 @@ useHead({
       <!-- Section Intro -->
       <div class="flex flex-col mb-10">
         <p class="text-gray-700 text-base md:text-lg leading-relaxed lg:w-5/6">
-          U Poliklinici Eleos pružamo sveobuhvatne specijalističke preglede na jednom mjestu, uz stručno osoblje, savremenu opremu i toplu, profesionalnu atmosferu. Naš tim čine ljekari različitih specijalnosti, posvećeni tome da svaki pacijent dobije pažnju, razumijevanje i najbolju moguću njegu.
+          Poliklinika Eleos posvećena je zdravlju žena. Na jednom mjestu nudimo kompletnu ginekološku i akušersku njegu - od preventivnih pregleda i dijagnostike, do vođenja trudnoće i manjih intervencija - uz savremenu opremu i toplu, profesionalnu atmosferu.
         </p>
       </div>
 
-      <div class="flex flex-col md:flex-row md:space-x-10">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10">
         <!-- Left Column -->
-        <div class="flex flex-col flex-1 space-y-6">
-          <!-- Section image -->
-          <img src="/images/lobby5.jpg" alt="Office image 2" class="w-full object-cover object-top rounded-2xl md:rounded-3xl h-[500px] md:h-[720px]">
+        <div class="lg:col-span-2">
+          <div class="lg:sticky lg:top-28 space-y-6">
+            <img src="/images/lobby5.jpg" alt="Poliklinika Eleos ordinacija" class="w-full object-cover object-top rounded-2xl md:rounded-3xl h-[420px] lg:h-[560px]">
+            <div class="hidden lg:flex flex-col border-l-4 border-accent pl-5 py-1">
+              <p class="text-gray-700 text-base italic leading-relaxed">
+                U Eleosu vjerujemo da svaka pacijentkinja zaslužuje pažnju, znanje i posvećenost. Naši pregledi nisu samo medicinska procedura - oni su početak puta ka boljem zdravlju i kvalitetnijem životu.
+              </p>
+            </div>
+          </div>
+        </div>
 
+        <!-- Right Column -->
+        <div class="lg:col-span-3 flex flex-col space-y-6">
           <!-- Section Ginekologija i akušerstvo -->
-          <div class="service-card">
+          <div class="service-card bg-linear-to-br from-cream to-white">
             <h2 class="service-title">Ginekologija i akušerstvo</h2>
             <p class="text-gray-700 text-base leading-relaxed">
               Preventivni ginekološki pregledi, ultrazvuk, PAPA test, kolposkopija, brisevi, dijagnostika i liječenje ginekoloških stanja, vođenje trudnoće, savjetovanje za trudnice i priprema za porod. Preglede obavlja dr Jelena Živanović, ginekolog-akušer sa preko 20 godina iskustva u radu sa ženama svih generacija.
             </p>
           </div>
-        </div>
-        <!-- Right Column -->
-        <div class="flex flex-col flex-1 space-y-6 mt-6 md:mt-0">
-          <!-- Section Pedijatrija -->
-          <div class="service-card">
-            <h2 class="service-title">Pedijatrija</h2>
-            <p class="text-gray-700 text-base mb-2 leading-relaxed">
-              Briga o najmlađima u sigurnom i prijatnom okruženju.
-            </p>
+
+          <div v-for="group in serviceGroups" :key="group.title" class="service-card">
+            <h2 class="service-title">{{ group.title }}</h2>
+            <p class="text-gray-700 text-base leading-relaxed">{{ group.description }}</p>
             <ul class="service-list">
-              <li>
-                <span class="font-medium text-gray-900">Opšti pedijatar</span> - praćenje rasta i razvoja, savjetovanje roditelja, liječenje akutnih i hroničnih stanja, ultrazvučni pregledi
-              </li>
-              <li>
-                <span class="font-medium text-gray-900">Subspecijalista alergolog-pulmolog-imunolog</span> - dijagnostika i terapija alergija, astme, respiratornih problema i imunoloških poremećaja kod djece
-              </li>
+              <li v-for="item in group.items" :key="item">{{ item }}</li>
             </ul>
           </div>
-          <!-- Section Dermatologija -->
+
+          <!-- Section Priprema za pregled -->
           <div class="service-card">
-            <h2 class="service-title">Dermatologija</h2>
-            <p class="text-gray-700 text-base leading-relaxed">
-              Specijalistički pregledi kože, vlasišta i noktiju. Dijagnostika i liječenje akni, dermatitisa, gljivičnih infekcija, alergija, promjena na koži i mladeža, kao i dermoskopski pregledi i savjetovanje u vezi sa zdravljem kože.
-            </p>
-          </div>
-          <!-- Section Interna medicina -->
-          <div class="service-card">
-            <h2 class="service-title">Interna medicina</h2>
-            <p class="text-gray-700 text-base leading-relaxed">
-              Naš internistički tim obuhvata više oblasti:
-            </p>
+            <h2 class="service-title">Kako se pripremiti za pregled</h2>
             <ul class="service-list">
-              <li><span class="font-medium text-gray-900">Endokrinolog</span> - dijagnostika i liječenje poremećaja štitne žlijezde, dijabetesa i hormonskog balansa</li>
-              <li><span class="font-medium text-gray-900">Hematolog</span> - procjena krvne slike, anemije, koagulopatija i drugih hematoloških poremećaja</li>
-              <li><span class="font-medium text-gray-900">Angiolog</span> - dijagnostika i liječenje bolesti krvnih sudova i cirkulacije</li>
-              <li><span class="font-medium text-gray-900">Onkolog</span> - savjetovanje i praćenje pacijenata sa malignim bolestima</li>
+              <li v-for="tip in preparationTips" :key="tip">{{ tip }}</li>
             </ul>
           </div>
-          <!-- Section Psihijatrija -->
-          <div class="service-card">
-            <h2 class="service-title">Psihijatrija</h2>
-            <p class="text-gray-700 text-base leading-relaxed">
-              Stručna podrška u oblasti mentalnog zdravlja, sa posebnim fokusom na bolesti zavisnosti, depresiju, anksiozne poremećaje, stres, poremećaje spavanja i druge psihičke smetnje. Pristup je diskretan, empatičan i usmjeren na dugoročno rješenje.
-            </p>
+
+          <!-- Section CTA -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl md:rounded-3xl bg-cream border border-accent/20 p-6 md:p-8">
+            <div>
+              <p class="font-semibold text-gray-900">Zanimaju Vas cijene?</p>
+              <p class="text-sm text-gray-600 mt-1">Pogledajte kompletan cjenovnik ili nas pozovite za termin.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <RouterLink to="/cjenovnik"
+                class="inline-flex items-center px-5 py-2.5 rounded-full border border-gray-300 bg-white text-gray-800 text-sm font-semibold tracking-wide hover:border-accent hover:text-accent-dark transition-colors">
+                Cjenovnik &rarr;
+              </RouterLink>
+              <a href="tel:+38766012021"
+                class="inline-flex items-center px-5 py-2.5 rounded-full bg-accent text-white text-sm font-semibold tracking-wide hover:bg-accent-dark transition-colors">
+                +387 66 012 021
+              </a>
+            </div>
           </div>
-          <!-- Section Footer -->
-          <div class="flex flex-col border-l-4 border-accent pl-5 py-1">
+
+          <!-- Section Footer (mobile) -->
+          <div class="flex lg:hidden flex-col border-l-4 border-accent pl-5 py-1">
             <p class="text-gray-700 text-base italic leading-relaxed">
-              U Eleosu vjerujemo da svaki pacijent zaslužuje pažnju, znanje i posvećenost. Naši pregledi nisu samo medicinska procedura - oni su početak puta ka boljem zdravlju i kvalitetnijem životu
+              U Eleosu vjerujemo da svaka pacijentkinja zaslužuje pažnju, znanje i posvećenost. Naši pregledi nisu samo medicinska procedura - oni su početak puta ka boljem zdravlju i kvalitetnijem životu.
             </p>
           </div>
         </div>
